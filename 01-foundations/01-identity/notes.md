@@ -16,6 +16,18 @@ An identity doesn't need to be unique across the world. It only needs to be dist
 
 An identity describes an entity. It doesn't prove the entity is genuine. Anyone can type "Ram" and an employee ID into a form. Separate processes (identity proofing, authentication, and checking against an authoritative source) are needed to establish that the claimed identity is real.
 
+**Quick check**
+
+```quiz
+- q: Someone types "Ram" and employee ID 10432 into a form. What does that prove?
+  options:
+    - That the person is Ram
+    - Nothing yet. It's a claimed identity until it's checked
+    - That Ram has an account at XYZ
+  answer: 2
+  why: An identity describes an entity. It doesn't prove the entity is genuine. Proofing, authentication and checking against an authoritative source do that.
+```
+
 ### Digital identity
 
 A digital identity is the same idea inside a computer system: the attributes and identifiers stored electronically so a system can recognise an entity, tell it apart from others, and link it to what it does.
@@ -68,6 +80,14 @@ The diagram shows one credential working for both accounts. That's only true whe
 ### Identity depends on context
 
 Each organisation only needs the part of me that's relevant to it.
+
+```mermaid
+flowchart TB
+  E["Me<br/>(one entity)"] --> W["Employer identity<br/>employee ID, department"]
+  E --> B["Bank identity<br/>customer ID, accounts"]
+  E --> G["Gym identity<br/>membership number"]
+  E --> U["University identity<br/>student ID, course"]
+```
 
 | Organisation | What it needs |
 | --- | --- |
@@ -175,6 +195,18 @@ Strictly, authentication proves that you control the authenticator registered to
 
 **MFA** means two or more factors from **different categories**. A password plus a PIN isn't MFA, because both are something you know.
 
+**Quick check**
+
+```quiz
+- q: Which of these is MFA?
+  options:
+    - A password and a PIN
+    - A password and a security question
+    - A password and a code from an authenticator app on a registered phone
+  answer: 3
+  why: MFA needs factors from different categories. A password, a PIN and a security question are all something you know. The registered phone is something you have.
+```
+
 
 ### 4. Authorisation
 
@@ -184,10 +216,30 @@ Authorisation decides what an authenticated identity is allowed to do with a spe
 
 #### Authentication vs authorisation
 
+```mermaid
+flowchart LR
+  S["Sign in<br/>(authentication, once)"] --> T["Session or token"]
+  T --> R1["Open a file<br/>(permission checked)"]
+  T --> R2["Approve a payment<br/>(permission checked)"]
+  T --> R3["Call an API<br/>(permission checked)"]
+```
+
 - Authentication normally happens once at sign-in, and again when the session expires.
 - Authorisation should be checked for every protected request: open a file, approve a payment, call an API.
 - In practice, some systems cache decisions or put permissions inside a token. The app then trusts the token until it expires, so a removed permission can keep working for a while.
 - Passing authentication says nothing about what you may do. Many breaches happen *after* a valid sign-in, because the app didn't check permissions properly. Broken Access Control is ranked first in the OWASP Top 10:2025 (A01:2025).
+
+**Quick check**
+
+```quiz
+- q: Ram signs in successfully with MFA. Can he now open the payroll file?
+  options:
+    - Yes, he has authenticated
+    - Only if authorisation allows it for that file
+    - Yes, as long as his session hasn't expired
+  answer: 2
+  why: Passing authentication says nothing about what you may do. Authorisation is checked for each protected request.
+```
 
 #### Key terms
 
@@ -277,6 +329,18 @@ These are two different disciplines, often with different tools:
 - They can be reused. Some places give an old username to a new person, who may then inherit the old person's access.
 - An identifier only **points to** an identity. Knowing someone's email doesn't prove you are them.
 
+**Quick check**
+
+```quiz
+- q: A new joiner is given the username an old employee used to have. What's the risk?
+  options:
+    - None, because usernames are unique
+    - The new joiner may inherit the old employee's access
+    - The old employee's password will stop working
+  answer: 2
+  why: Identifiers can be reused. If the old access was never removed, it now points to a different person.
+```
+
 ### Credential vs authentication
 
 These are easy to mix up.
@@ -303,19 +367,48 @@ If the HR record is out of date, the app makes the wrong decision even though ev
 
 The 6 components don't work in isolation. HR data feeds the store, the store drives lifecycle, lifecycle creates the accounts that get authenticated, and so on. Governance checks everything and feeds corrections back to the start. A delay at the start (like HR recording a leaver late) affects every component after it.
 
+```mermaid
+%%{init: {"flowchart": {"useMaxWidth": false}}}%%
+flowchart TB
+  HR["HR system<br/>authoritative source"] -->|"joiner, mover, leaver"| S["1 Identity store"]
+  S --> L["2 Lifecycle management"]
+  L -->|"creates, changes, removes"| A["Accounts in each app"]
+  P["5 PAM<br/>time-limited admin access"] --> A
+  A --> AU["3 Authentication"]
+  AU --> AZ["4 Authorisation"]
+  AZ -.->|"logs"| G["6 Governance, monitoring and audit"]
+  P -.->|"logs"| G
+  G -.->|"corrections"| S
+  G -.->|"corrections"| L
+```
+
+```stages
+title: Follow Ram through the six components
+lead: Pick a stage to see which components do the work.
+stages:
+  - name: Joins
+    on: [1, 2, 3, 4]
+    text: HR records Ram as a new hire. His identity is created in the store, lifecycle gives him birthright access, he signs in for the first time, and authorisation decides what each app lets him do.
+  - name: Moves to Finance
+    on: [1, 2, 4, 6]
+    text: HR records the change. His attributes are updated, lifecycle adds Finance access and removes his HR access, authorisation follows the new roles, and an access review catches anything left behind.
+  - name: Leaves
+    on: [1, 2, 3, 5, 6]
+    text: HR records an end date. His accounts are disabled, sessions and tokens revoked and credentials invalidated. Any admin account is removed too, and reconciliation flags any account still active.
+```
+
 ---
 
 
 ## References
 
-- Arif, K. (n.d.). *Awesome IAM labs*. Retrieved November 19, 2026, from https://blog.ansari.solutions/
+- Arif, Kamran. (n.d.). *Awesome IAM labs*. Retrieved November 19, 2026, from https://blog.ansari.solutions/
 - Hu, V. C., Ferraiolo, D., Kuhn, R., Schnitzer, A., Sandlin, K., Miller, R., & Scarfone, K. (2014). *Guide to attribute based access control (ABAC) definition and considerations* (NIST Special Publication 800-162, includes updates as of August 2, 2019). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.SP.800-162
 - Hunt, P., Grizzle, K., Ansari, M., Wahlstroem, E., & Mortimore, C. (2015). *System for Cross-domain Identity Management: Protocol* (RFC 7644). RFC Editor. https://doi.org/10.17487/RFC7644
 - Hunt, P., Grizzle, K., Wahlstroem, E., & Mortimore, C. (2015). *System for Cross-domain Identity Management: Core schema* (RFC 7643). RFC Editor. https://doi.org/10.17487/RFC7643
 - IDPro. (n.d.). *IDPro Body of Knowledge*. Retrieved November 19, 2026, from https://idpro.org/body-of-knowledge/
-- InterNational Committee for Information Technology Standards. (2012). *Information technology – Role based access control* (ANSI INCITS 359-2012). American National Standards Institute.
 - International Organization for Standardization & International Electrotechnical Commission. (2025). *Information security, cybersecurity and privacy protection – A framework for identity management – Part 1: Core concepts and terminology* (ISO/IEC 24760-1:2025). https://www.iso.org/standard/87485.html
-- Kudrati, A. (2026). *Identity and access management exam prep guide: Master the CIDPRO certification*. [Publisher].
+- Kudrati, Abbas. (2026). *Identity and access management exam prep guide: Master the CIDPRO certification and build strong IAM foundations* 
 - Microsoft. (n.d.-a). *Microsoft Entra data retention*. Microsoft Learn. Retrieved November 19, 2026, from https://learn.microsoft.com/entra/identity/monitoring-health/reference-reports-data-retention
 - Microsoft. (n.d.-b). *Securing privileged access*. Microsoft Learn. Retrieved November 19, 2026, from https://learn.microsoft.com/security/privileged-access-workstations/overview
 - Microsoft. (n.d.-c). *What is Microsoft Entra Privileged Identity Management?* Microsoft Learn. Retrieved November 19, 2026, from https://learn.microsoft.com/entra/id-governance/privileged-identity-management/pim-configure

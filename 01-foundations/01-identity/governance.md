@@ -1,33 +1,41 @@
+In the Notes I looked at what an identity is and how an identity system works. Here I look at the same ideas through a governance lens: who makes sure identity information stays right, and how an organisation would know it does.
 
-## What is identity governance?
+| In the Notes | The governance question |
+| --- | --- |
+| An identity is a set of attributes | Who makes sure the attributes are correct and current? |
+| Identifiers point to one identity | Is every identity unique, and can each one be traced to one person or thing? |
+| Workforce, customer, partner, human and non-human identities | Does the organisation know every identity it has, of every type? |
+| Claims are only as good as whoever made them | Which source is trusted for each piece of identity information? |
+| Only collect what you need | Is the organisation allowed to hold this information, and does it need it? |
+| Component 6: governance, monitoring and audit | How does the organisation check that all of the above is still true? |
 
-Identity governance is the set of principles, policies, responsibilities and oversight that guide how an organisation manages identities and the information associated with them.
+---
 
-It helps an organisation answer three fundamental questions:
+## What identity governance means
 
-- **What identities exist?** Does the organisation know which people, applications, services and other entities have identities in its environment?
-- **Who is responsible for them?** Is there someone accountable for the accuracy, purpose and appropriate management of each identity?
-- **Can the organisation demonstrate control?** Can it show that identity information is managed appropriately and that responsibilities are being fulfilled?
+In this series, identity governance means the principles, policies, responsibilities and oversight that guide how an organisation manages identities and the information about them.
 
-Identity governance is not a technology on its own. It establishes the expectations and accountability that identity management processes and technologies need to support.
+It helps an organisation answer three questions:
 
+- **What identities exist?** Does it know which people, applications, services and other things have identities in its environment?
+- **Who is responsible for them?** Is someone accountable for the accuracy, purpose and management of each identity?
+- **Can it show it's in control?** Can it prove that identity information is managed properly and that people are doing their part?
 
-## Why does identity governance matter?
+Identity governance is not a technology on its own. It sets the expectations and accountability that identity processes and tools need to support. Identity governance and administration (IGA) tools are one way to run parts of it, and come later in the series.
 
-Identity systems are often used as the foundation for access decisions. If the underlying identity information is inaccurate, incomplete or poorly managed, those decisions may also be unreliable.
+---
 
-Consider a few examples:
+## Why it matters
 
-- An employee's identity record contains an outdated department, which may affect how their access is determined.
-- A service account exists without anyone knowing who owns it or why it is needed.
-- Two different systems contain conflicting information about the same contractor.
-- An organisation collects personal information that its applications do not actually need.
+Identity systems are the foundation for access decisions. If the identity information is wrong, incomplete or nobody's job, those decisions are wrong too, even when every technical check passes.
 
-These are not simply technical problems. They raise questions about ownership, accountability, information quality and risk.
+For example, Ram's record still says he works in HR after he moved to Finance. Every system that trusts that record makes the wrong call about him.
 
-Good identity governance helps an organisation establish who is responsible for identity information, what information should be maintained and how identity-related risks should be managed.
+These are not just technical problems. They are questions of ownership, accountability, information quality and risk, which is why they need governing.
 
-## How does it work?
+---
+
+## How it works
 
 Governance isn't a one-off project. It runs as a cycle:
 
@@ -40,185 +48,260 @@ flowchart LR
   E --> A
 ```
 
-## Building blocks
+Each stage needs someone responsible for it, which is why ownership comes up in every section below.
 
-| Building block | What it covers |
-| --- | --- |
-| Principles and policy | What the organisation expects to happen to identities and identity information |
-| Roles and responsibilities | Who owns, maintains, operates and oversees each part |
-| Risk management | Which identity-related risks exist and how much risk is acceptable |
-| Controls | The activities that make the expectations happen and reduce the risks |
-| Evidence and oversight | How management knows the arrangements exist and are working |
+---
 
+## What to govern
 
-## What needs to be governed?
+At the foundation level, five areas matter. Each one is the governance side of something in the Notes.
 
-The four areas below provide the foundation for governing identities within an organisation.
+### 1. Know what identities exist
 
-### Identity ownership
+The organisation should keep an inventory: a list of every identity of every type, including non-human ones like service accounts and AI agents, regularly compared with the systems that should create identities, such as HR. An identity nobody knows about can't be governed.
 
-Every identity should have a clear purpose and appropriate accountability.
+### 2. One identity, one person or thing
 
-For human identities, the organisation should understand the individual's relationship with it, such as employee, contractor or customer.
+Each identity should belong to exactly one person or thing, so every action can be traced back to someone. **Shared accounts** break this, because nobody can tell who did what. **Duplicates** break it too: a contractor who becomes an employee can end up with two identities, and the old one is easily forgotten.
 
-For non-human identities, such as service accounts and application identities, the organisation should know:
+ISO/IEC 27002:2022 (control 5.16) gives the same guidance: one identity per person, shared identities only when necessary and approved, no duplicates, and identities removed when no longer needed.
 
-- Why the identity exists.
-- Which application, service or process uses it.
-- Who is responsible for it.
-- Whether it is still required.
+**Quick check**
 
-An identity without a known owner or purpose can remain in an environment without anyone questioning whether it is still needed.
+```quiz
+- q: A finance team uses one shared login to approve payments. What's the main governance problem?
+  options:
+    - The password is probably too weak
+    - Nobody can tell which person approved each payment
+    - It uses fewer licences than it should
+  answer: 2
+  why: One identity should belong to one person. With a shared login, actions can't be traced to an individual, so fraud is harder to detect or prove.
+```
 
-### Identity data quality
+### 3. Every identity has an owner and a purpose
 
-Identity systems rely on information about the entities they represent.
+Every identity should have a clear purpose and someone accountable for it. Who that is depends on the type of identity:
 
-For example, an organisation might maintain:
+| Identity type | Who is accountable | What they confirm |
+| --- | --- | --- |
+| Employee | HR and the employee's manager | The person works here, in this role |
+| Contractor or guest | A sponsor: the staff member who asked for them | Why they need access, and until when |
+| Customer | The business team that runs the customer service | Which information is collected, and why |
+| Non-human (service account, application, AI agent) | A named technical owner | What it's for, which system uses it, and whether it's still needed |
 
-- Employee name and employment status.
-- Department and position.
-- Contractor organisation and engagement dates.
-- Application or service ownership.
-- Unique identifiers used to distinguish identities.
+An identity without a known owner or purpose can stay in an environment for years without anyone asking whether it's still needed.
 
-The organisation needs to consider whether this information is accurate, current, complete and obtained from an appropriate source.
+**Quick check**
 
-**Authoritative sources**
+```quiz
+- q: A contractor's account has no end date. Who should confirm whether it's still needed?
+  options:
+    - The IT helpdesk
+    - The sponsor who asked for the contractor
+    - HR
+  answer: 2
+  why: Contractors often aren't in the HR system. The sponsor is accountable for why they need access, and until when.
+```
 
-An authoritative source is the system or record designated as the trusted source for a particular type of information.
+### 4. The right source for each piece of information
 
-For example:
+An authoritative source is the system trusted as the source of truth for a particular piece of information.
 
 | Information | Possible authoritative source |
 | --- | --- |
-| Employee employment status | HR system |
+| Employment status, department | HR system |
 | Contractor engagement dates | Contractor or vendor management system |
-| Application ownership | Application inventory or service management register |
+| Application ownership | Application inventory or service register |
 
-An identity directory may store this information or receive it from another system. That does not automatically make the directory the authoritative source for every attribute.
+An identity directory may store this information or receive it from another system. That doesn't make the directory the authoritative source for every attribute. A source can be authoritative for one attribute and not another: HR is usually trusted for department, but not for email address, which IT assigns.
 
-The organisation should establish which source is trusted for which information. A source can be authoritative for one attribute and not another: HR is usually authoritative for department and employment status, but not for a person's email address, which IT assigns.
+The organisation should agree which source is trusted for which information, and take data from that source rather than typing it in by hand.
 
-### Identity accountability
+**Quick check**
 
-Knowing that an identity exists is not enough. The organisation also needs to establish who is accountable for managing it.
+```quiz
+- q: HR says Ram works in Finance. The directory still says HR. What should happen?
+  options:
+    - Change HR to match the directory
+    - Correct the directory, because HR is the trusted source for department
+    - Keep whichever was updated most recently
+  answer: 2
+  why: HR is the authoritative source for department. The directory receives that data, so it's the directory that's out of date.
+```
 
-For example:
+### 5. Only the personal information that's needed
 
-- HR is responsible for maintaining accurate employee records.
-- Managers understand the employment relationship and business requirements of their teams.
-- Application owners understand who should use their applications.
-- IT and IAM teams operate the technology and supporting processes.
-- Security and risk teams provide oversight and challenge.
+Identity systems hold personal information: names, contact details, employment details and more. For each attribute, the organisation should be able to answer:
 
-Responsibilities should be clear so that identity-related issues do not fall between teams.
+- Why is it collected, and is it actually needed?
+- Which systems and people receive it?
+- How is it protected?
+- When is it deleted or de-identified once it's no longer needed?
 
-### Personal information and privacy
+Which rules apply depends on whose identity it is:
 
-Identity systems can hold personal information such as names, contact details, employment information and other attributes.
-
-Organisations should consider:
-
-- Why each attribute is being collected.
-- Whether it is reasonably necessary for the business purpose.
-- Which systems and people need access to it.
-- Whether it is being shared with other applications appropriately.
-- How it is protected from unauthorised access or disclosure.
-
-For Australian organisations that are subject to the *Privacy Act 1988* (Cth), the Australian Privacy Principles provide relevant obligations.
-
-In particular:
-
-- **APP 3:** Collection of personal information.
-- **APP 6:** Use and disclosure of personal information.
-- **APP 11:** Security of personal information.
-
-The specific obligations depend on whether the organisation is covered by the Act and the circumstances involved.
-
-These are legal obligations for organisations covered by the Act. Most of the rest of this page is good practice, which organisations adopt by choice or because a standard such as ISO/IEC 27001 or a contract requires it.
-
-## Who is responsible?
-
-Identity governance involves several parts of an organisation. It is not solely an IT responsibility.
-
-| Role | Example responsibility |
-| --- | --- |
-| Business management | Establishes expectations and oversees identity-related business risks. |
-| HR | Maintains accurate employee information. |
-| Managers | Provide relevant information about their employees and business relationships. |
-| Application owners | Understand the purpose and ownership of their applications and identity information. |
-| IAM / IT teams | Maintain identity platforms and supporting technical processes. |
-| Security and risk teams | Establish security expectations, monitor risks and provide oversight. |
-| Privacy team | Advises on the appropriate collection, use and protection of personal information. |
-| Internal audit | Provides independent assurance that the arrangements work. |
-
-The exact responsibilities depend on the organisation's size, structure and operating model.
-
-A useful distinction is that **IT may operate the identity technology, but the business must provide the context and accountability needed to make appropriate identity decisions.**
-
-## Foundational governance principles
-
-The following principles provide a starting point for governing identity systems.
-
-| Principle | What it means in practice |
-| --- | --- |
-| Clear ownership | Every identity should have an appropriate owner or accountable party. |
-| Data accuracy | Identity information should be accurate and kept up to date. |
-| Authoritative sources | The organisation should identify trusted sources for important identity attributes. |
-| Accountability | Responsibilities for managing identity information should be defined. |
-| Data minimisation | Collect and share only the personal information needed for the relevant purpose. |
-| Traceability | The organisation should be able to establish which identity is associated with relevant activities. |
-
-These principles will become more specific as we explore identity lifecycle management, authentication, authorisation and privileged access.
-
-## Relevant policies
-
-Identity governance expectations are written down in a small set of documents. Each one sets out a different part of what the organisation expects for its identities:
-
-| Document | What it sets out for identities |
-| --- | --- |
-| Information security or access control policy | That every identity is unique, owned and traceable |
-| Identity management standard | The identity attributes that must be recorded, and the authoritative source for each |
-| Privacy policy | Why personal information is collected, and how it is used and protected |
-
-## What can go wrong?
-
-Poor identity governance can create risks even when the organisation has implemented identity technology.
-
-| Governance weakness | Potential risk | Business impact |
+| Rule | When it applies | What it asks |
 | --- | --- | --- |
-| Identity has no known owner | Nobody takes responsibility for its management | Unnecessary or unmanaged identities remain in the environment |
-| Inaccurate identity information | Decisions rely on incorrect attributes | Inappropriate access or incorrect business decisions |
-| No authoritative source | Different systems contain conflicting information | Inconsistent identity records and unreliable processes |
-| Unclear accountability | Responsibilities are overlooked or duplicated | Governance gaps and weak oversight |
-| Excessive personal information | More information is exposed than necessary | Increased privacy and data breach impact |
+| *Privacy Act 1988* (Cth), Australian Privacy Principles | Organisations covered by the Act. Many small businesses with an annual turnover of $3 million or less are not. | **APP 3:** collect only what's reasonably necessary. **APP 6:** use and disclose it only for the purpose it was collected for. **APP 11:** protect it, and destroy or de-identify it when it's no longer needed (unless a law says to keep it). |
+| Employee records exemption | A private-sector employer handling an employee record, directly related to the employment relationship | That handling is exempt from the APPs. It doesn't cover contractors or customers, and a Fair Work Commission decision took the view that it doesn't cover collecting the information in the first place. |
+| GDPR, Article 5(1)(c) | Organisations in the EU, or that offer services to or monitor people in the EU | Data must be adequate, relevant and limited to what's necessary. |
 
-These are initial risk examples. The detailed risks and controls associated with each IAM component will be examined in its relevant topic.
+So for a private company's staff identities, collecting only what's needed is mostly good practice. For its customer identities, it's usually the law.
+
+**Quick check**
+
+```quiz
+- q: A private company with turnover above $3 million copies every employee's date of birth to all its applications. Which statement is most accurate?
+  options:
+    - It clearly breaks APP 3 for its employees
+    - Handling employee records directly related to employment is generally exempt, so this is mainly a good-practice and security problem
+    - The Privacy Act doesn't apply to the company at all
+  answer: 2
+  why: The employee records exemption generally covers this handling. It's still poor practice, because every extra copy of personal data is one more thing that can leak.
+```
+
+---
+
+## Who is responsible
+
+Identity governance involves several parts of an organisation. It is not only an IT job.
+
+A common way to organise this is the Three Lines Model from the Institute of Internal Auditors: the people who run the work (first line), the specialists who set expectations and challenge (second line), and independent assurance (third line).
+
+```mermaid
+flowchart TB
+  GB["Board<br/>governing body"]
+  L1["First line<br/>HR, managers, app owners, IAM and IT"]
+  L2["Second line<br/>security, risk and privacy"]
+  L3["Third line<br/>internal audit"]
+  L1 -->|"accountable to"| GB
+  L2 -.->|"advice and challenge"| L1
+  L2 -->|"accountable to"| GB
+  L3 -->|"independent assurance"| GB
+```
+
+| Role | Line | Example responsibility |
+| --- | --- | --- |
+| Board | Governing body | Sets how much risk is acceptable and holds management to account |
+| HR | First | Keep employee records accurate and on time |
+| Managers and sponsors | First | Confirm their people and contractors, and what they need |
+| Application owners | First | Know who should use their application and why |
+| IAM and IT teams | First | Run the identity platforms and processes |
+| Security, risk and privacy teams | Second | Set expectations, watch the risks, give advice and challenge |
+| Internal audit | Third | Check independently that the arrangements work |
+
+The exact split depends on the organisation's size and structure. A useful way to remember it: **IT may operate the identity technology, but the business must provide the context and accountability needed to make the right identity decisions.**
+
+**Quick check**
+
+```quiz
+- q: Who gives independent assurance that identity governance is working?
+  options:
+    - The IAM team
+    - The security team
+    - Internal audit
+  answer: 3
+  why: The IAM team runs the processes (first line) and security sets expectations and challenges (second line). Internal audit is independent of both (third line).
+```
+
+---
+
+## Where the rules come from
+
+Not every expectation is a legal requirement. It matters where each one comes from:
+
+| Source | Must the organisation follow it? | Example |
+| --- | --- | --- |
+| Law | Yes, if it applies | Privacy Act, GDPR |
+| Contract | Yes, because it agreed to | A customer contract that requires ISO/IEC 27001 certification |
+| Standard | Only if the organisation adopts it | ISO/IEC 27001:2022, whose control 5.16 requires the full lifecycle of identities to be managed. A certified organisation decides which controls apply, based on its risks, and records why. |
+| Internal policy | Yes, for staff, once approved | The organisation's own access control policy |
+
+The organisation writes its expectations down at three levels:
+
+| Document | What it does | For identities, for example |
+| --- | --- | --- |
+| Policy | Says what must happen, approved by management | Every identity is unique, owned and traceable |
+| Standard | Makes the policy measurable | The attributes that must be recorded, and the authoritative source for each |
+| Procedure | Says step by step how to do it | How to register a new service account and its owner |
+
+---
+
+## What can go wrong
+
+| What's missing | What happens | Impact on the organisation |
+| --- | --- | --- |
+| No inventory of identities | A forgotten guest account stays active for months | Unauthorised access that nobody notices |
+| A shared account | Several people use one login, such as a finance team account | Nobody can tell who approved a payment; fraud is harder to detect or prove |
+| No owner for a service account | Its owner leaves and nobody takes over | Nobody notices when it's misused, and nobody can safely change it |
+| No agreed source for department | The directory still shows Ram in HR | Wrong access decisions; the problem only shows up in an audit |
+| Extra personal data on every account | Dates of birth are copied to every application | A bigger breach if any one application is compromised, and a possible privacy breach |
+
+The detailed risks for each part of an identity system come in later topics.
+
+---
 
 ## What good looks like
 
-For each area, this is what an organisation should have in place, and what would show it:
+For each area, this is what should be in place. The last two columns separate two different checks: whether the arrangement exists on paper (design), and whether it actually works over time (operation).
 
-| Objective | What should be in place | Evidence that shows it |
+| Objective | What should be in place | Shows it's designed | Shows it works |
+| --- | --- | --- | --- |
+| Know what identities exist | An inventory, regularly compared with HR and the contractor system | Inventory; agreed comparison schedule | Comparison results each period; unmatched accounts followed up |
+| One identity, one person or thing | Shared accounts only with approval; duplicates looked for | Approved list of shared accounts | Checks for duplicates; shared-account use records |
+| Every identity has an owner and purpose | Owner and purpose recorded for every identity | Owner field required in the register | Share of identities with a current owner; owners confirming each year |
+| The right source for each attribute | Agreed sources; data fed from them | Documented list of authoritative sources | Mismatches between systems found and fixed |
+| Only the information that's needed | A register of attributes, why each is held and where it goes | Attribute register with purposes | Attributes removed when not needed; deletion records |
+
+A policy or register on its own doesn't prove anything is happening. My Topic 1 lab tries some of these checks on XYZ's data.
+
+**Quick check**
+
+```quiz
+- q: XYZ has a written procedure to compare accounts with HR every month. An auditor finds it was last run in March. What kind of problem is this?
+  options:
+    - "A design problem: the procedure is wrong"
+    - "An operating problem: the procedure exists but isn't being followed"
+    - No problem, because the procedure is written down
+  answer: 2
+  why: The design would work if followed. It isn't happening consistently over time, which is an operating problem.
+```
+
+---
+
+## Ideas I keep separate
+
+| These two | The difference | Example |
 | --- | --- | --- |
-| Understand what identities exist | An identity inventory, regularly compared with the authoritative sources | Inventory or register; comparison results |
-| Establish identity ownership | No identity without a recorded owner and purpose | Owner and purpose recorded for each identity |
-| Maintain reliable identity information | Authoritative sources agreed for key attributes; data taken from them, not typed in by hand | Documented authoritative sources; data quality exceptions |
-| Define accountability | Roles and responsibilities agreed | Roles and responsibilities documented |
-| Protect personal information | A register of which attributes are held, why, and which systems receive them | Attribute inventory with documented purposes |
+| Risk and control | A risk is what could go wrong. A control is what reduces it. | Risk: a forgotten account is misused. Control: compare accounts with HR every month. |
+| Owner and operator | The owner is accountable for the decision. The operator runs the system. | The manager owns Ram's access. IT runs the directory. |
+| Preventive and detective | Preventive stops a problem happening. Detective finds it afterwards. | Requiring an owner before a service account is created (preventive). Finding accounts with no owner (detective). |
+| Design and operation | Would it work as written? Does it actually work over time? | A comparison process is written down (design). It ran every month and the gaps were fixed (operation). |
 
-Having a policy or register alone does not prove that it is accurate or consistently maintained. Assurance checks both **design** (would the arrangement achieve the objective if it worked as written?) and **operation** (does it actually work in practice?).
+---
+
+## Where this goes deeper
+
+| Later topic | The governance question it picks up |
+| --- | --- |
+| Identity lifecycle, identifiers and proofing | Is access added, changed and removed on time when people join, move and leave? |
+| Authentication and MFA | Is the strength of sign-in matched to the risk? |
+| Authorisation and access control | Does everyone have only the access they need, and no conflicting duties? |
+| Privileged access management | Who holds powerful access, and is its use recorded and checked? |
+| Non-human identities | Does every service account and AI agent have an owner, a purpose and an end date? |
+| Identity governance and administration | Are access reviews done, acted on and evidenced? |
+
 
 ---
 
 ## References
 
-## References
-
-- ISO/IEC 24760-1:2019 (Edition 2) with Amendment 1:2023, *IT Security and Privacy – A framework for identity management – Part 1: Terminology and concepts*. Free from [ISO Publicly Available Standards](https://standards.iso.org/ittf/PubliclyAvailableStandards/).
-- ISO/IEC 27001:2022, *Information security, cybersecurity and privacy protection – Information security management systems – Requirements*. Annex A controls 5.16 (Identity management) and 5.18 (Access rights).
-- ISO/IEC 27002:2022, *Information security, cybersecurity and privacy protection – Information security controls*. Guidance for each Annex A control.
-- *Privacy Act 1988* (Cth), Schedule 1, Australian Privacy Principles. [OAIC – Read the Australian Privacy Principles](https://www.oaic.gov.au/privacy/australian-privacy-principles/read-the-australian-privacy-principles)
-- Office of the Australian Information Commissioner (OAIC), *Australian Privacy Principles guidelines* (updated May 2026). [OAIC – APP guidelines](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines)
-- IDPro, *Body of Knowledge*, Identity Management Fundamentals. [IDPro Body of Knowledge](https://idpro.org/body-of-knowledge/)
+- European Union. (2016). *Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 (General Data Protection Regulation)*. Official Journal of the European Union, L 119. https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679
+- IDPro. (n.d.). *IDPro Body of Knowledge*. Retrieved November 30, 2026, from https://idpro.org/body-of-knowledge/
+- Institute of Internal Auditors. (2026). *Assurance and advice in support of effective governance: Three Lines Model* [Statement of position]. https://www.theiia.org/en/resources/statements-of-position/
+- International Organization for Standardization & International Electrotechnical Commission. (2022). *Information security, cybersecurity and privacy protection – Information security controls* (ISO/IEC 27002:2022).
+- International Organization for Standardization & International Electrotechnical Commission. (2022). *Information security, cybersecurity and privacy protection – Information security management systems – Requirements* (ISO/IEC 27001:2022).
+- International Organization for Standardization & International Electrotechnical Commission. (2025). *Information security, cybersecurity and privacy protection – A framework for identity management – Part 1: Core concepts and terminology* (ISO/IEC 24760-1:2025). https://www.iso.org/standard/87485.html
+- Office of the Australian Information Commissioner. (2015). *Employee records exemption*. https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/employee-records-exemption
+- Office of the Australian Information Commissioner. (n.d.). *Read the Australian Privacy Principles*. Retrieved November 30, 2026, from https://www.oaic.gov.au/privacy/australian-privacy-principles/read-the-australian-privacy-principles
+- *Privacy Act 1988* (Cth). https://www.legislation.gov.au/C2004A03712/latest/text

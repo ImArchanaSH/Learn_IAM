@@ -35,6 +35,7 @@ export type Topic = {
   minutes: number;
   updated?: string; // e.g. "21 Nov 2026"
   lab?: { title: string; meta?: string; question?: string };
+  featuredLab?: boolean; // topic.yml featured_lab: true
 };
 
 function readYaml(file: string) {
@@ -119,6 +120,7 @@ export async function getLearningPath(): Promise<Topic[]> {
       minutes: sections.reduce((n, s) => n + s.minutes, 0),
       updated: lastUpdated(item.folder, t.updated),
       lab: labs ? labInfo(labs.body) : undefined,
+      featuredLab: t.featured_lab === true,
     };
   });
 }

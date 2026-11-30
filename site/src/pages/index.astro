@@ -3,9 +3,10 @@
 //   1. Who I am and what this is (profile.yml + the short text in pages/home.md), with "Start reading"
 //   2. How each topic works (Notes · Governance · Labs)
 //   3. The learning path at a glance
-//   4. A featured lab (read from the top of the current topic's labs.md)
-// Returning readers also see a "pick up where you left off" strip. It stays hidden until
-// someone has actually started reading, so new visitors never see empty progress.
+//   4. A featured lab: the topic marked `featured_lab: true` in its topic.yml
+//      (if none is marked, the first topic that has a lab)
+// One main button in the banner: "Start reading" for new visitors. Once someone has started,
+// it becomes "Continue reading" and a small line under it says where they stopped.
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -16,7 +17,7 @@ const { Content } = entry ? await render(entry) : { Content: null };
 const topics = await getLearningPath();
 const live = topics.filter((t) => t.live);
 const current = live.find((t) => t.status !== 'complete') ?? live[live.length - 1];
-const featured = [...live].reverse().find((t) => t.lab);
+const featured = live.find((t) => t.featuredLab && t.lab) ?? live.find((t) => t.lab);
 const labHref = featured?.sections.find((s) => s.key === 'labs')?.href;
 const profile = getProfile();
 const initials = (profile.name ?? 'L').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
@@ -38,14 +39,15 @@ const PREVIEW = 4;
               <Icon name="circle-play" /><span data-continue-label>Start reading</span>
             </a>
           )}
-          <a class="btn btn-glass" href={url('about/')}><Icon name="user" size={18} />About me</a>
         </div>
+        <p class="continue-note" data-continue-note hidden></p>
       </div>
     </section>
 
     <aside class="card profile" aria-label="About the author">
       <div class="avatar-ring" style={`--p:${built}`} title={`Series ${built}% built`}>
         <span class="avatar">{initials}</span>
+        <span class="ring-pct" aria-hidden="true">{built}%</span>
       </div>
       <div class="profile-who">
         <p class="greet" data-greeting>Welcome 👋</p>
@@ -63,16 +65,6 @@ const PREVIEW = 4;
       </div>
     </aside>
     </div>
-
-    <!-- Returning readers only (shown by the browser script) -->
-    <section class="card resume" data-resume hidden>
-      <span class="glance-icon k-notes"><Icon name="bookmark" /></span>
-      <div>
-        <small class="muted">Pick up where you left off</small>
-        <b data-resume-title></b>
-      </div>
-      <a class="btn btn-primary sm" href="#" data-resume-link>Continue <Icon name="arrow-right" size={16} /></a>
-    </section>
 
     <!-- 2. How each topic works -->
     <section aria-labelledby="how">
@@ -106,7 +98,7 @@ const PREVIEW = 4;
                   <b class="tl-title">{t.title}</b>
                   {t.summary && <span class="muted">{t.summary}</span>}
                 </span>
-                <span class="mini-ring lg" data-topic-ring={t.slug} data-sections={t.sections.map((s) => s.key).join(',')} style="--p:0"></span>
+                <span class="mini-ring lg" data-topic-ring={t.slug} data-sections={t.sections.map((s) => s.key).join(',')} style="--p:0" title="Your progress"><b data-topic-pct={t.slug} data-sections={t.sections.map((s) => s.key).join(',')}>0%</b></span>
               </a>
             </li>
           ) : (
