@@ -30,7 +30,7 @@ const resIcon = (type?: string) =>
                   <h2><a href={t.sections[0]?.href}>{t.title}</a></h2>
                   {t.summary && <p class="muted">{t.summary}</p>}
                 </div>
-                <span class="mini-ring lg" data-topic-ring={t.slug} data-sections={t.sections.map((s) => s.key).join(',')} style="--p:0" title="Your progress"></span>
+                <span class="mini-ring lg" data-topic-ring={t.slug} data-sections={t.sections.map((s) => s.key).join(',')} style="--p:0" title="Your progress"><b data-topic-pct={t.slug} data-sections={t.sections.map((s) => s.key).join(',')}>0%</b></span>
               </div>
               <div class="glance">
                 {t.sections.map((s) => (

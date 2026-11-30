@@ -11,3 +11,5 @@ status: in-progress
 # Shown on the topic card: a short tag and an icon name from https://lucide.dev/icons
 tag: Foundations
 icon: fingerprint
+# Show this topic's lab as the "Featured lab" on the Home page (only one topic should say true)
+featured_lab: true

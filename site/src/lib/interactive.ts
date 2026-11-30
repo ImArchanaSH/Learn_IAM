@@ -278,8 +278,6 @@ function paintResume() {
   $$('[data-has-progress]').forEach((el) => (el.hidden = !started));
   const last = store.last;
   const lastDone = last ? !!store.sections[last.key]?.done : false;
-  const strip = $('[data-resume]');
-  if (strip) strip.hidden = !(started && last && !lastDone);
   if (!started || !last || lastDone) return;
   const href = last.href + (last.heading ? '#' + last.heading : '');
   const cont = $<HTMLAnchorElement>('[data-continue]');
@@ -288,10 +286,11 @@ function paintResume() {
     const label = $('[data-continue-label]');
     if (label) label.textContent = 'Continue reading';
   }
-  const title = $('[data-resume-title]');
-  if (title) title.textContent = last.title + (last.headingText ? ` · ${last.headingText}` : '');
-  const link = $<HTMLAnchorElement>('[data-resume-link]');
-  if (link) link.href = href;
+  const note = $('[data-continue-note]');
+  if (note) {
+    note.textContent = `You stopped at: ${last.title}${last.headingText ? ` · ${last.headingText}` : ''}`;
+    note.hidden = false;
+  }
 }
 paintResume();
 
